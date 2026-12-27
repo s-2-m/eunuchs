@@ -1,6 +1,8 @@
-#ifndef _STDINT_H
-#include <stdint.h>
+#ifndef _DEFAULT_H
+#include <sys/default.h>
 #endif
+
+#define _RTC_H 1
 
 #define RTC_BASE 0x70
 #define RTC_ADDR 0x70

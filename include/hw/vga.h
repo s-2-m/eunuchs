@@ -1,14 +1,8 @@
-#ifndef _STDINT_H
-#include <stdint.h>
+#ifndef _DEFAULT_H
+#include <sys/default.h>
 #endif
 
-#ifndef _STDDEF_H
-#include <stddef.h>
-#endif
-
-#ifndef _STRING_H
-#include <string.h>
-#endif
+#define _VGA_H 1
 
 #define VGA_BASE 0xB8000
 #define VGA_WIDTH 80
@@ -43,4 +37,4 @@ void terminal_putchar(char c);
 void terminal_write(const char* data, size_t size);
 void terminal_writestring(const char* data);
 void terminal_scroll();
-
+void updatecursor();

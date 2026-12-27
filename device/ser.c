@@ -1,5 +1,8 @@
 #include <hw/ser.h>
+
+#ifndef _IOPORT_H
 #include <hw/ioport.h>
+#endif
 
 int rxserial(){
 	return inb(SERIAL_BASE+5)&1;
@@ -19,14 +22,14 @@ void writeserial(char c){
 	outb(SERIAL_BASE,c);
 }
 
-void printserial(const char *s){
+void printserial(const char *s){ // insecure
 	while(*s != '\0'){
 		writeserial(*s);
     ++s;
 	}
 }
 
-int initserial(){
+int initserial(){ // voodoo magic
 	outb(SERIAL_BASE+1, 0x00);
 	outb(SERIAL_BASE+3, 0x80);
 	outb(SERIAL_BASE+0, 0x03);

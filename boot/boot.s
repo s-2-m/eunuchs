@@ -15,7 +15,7 @@ loadSectors:
  mov dh, 0
  mov ch, 0
  ; Read x Sectors
- mov al, 4
+ mov al, BLKS
  mov dl, [DRIVE_NUMBER]
  int 0x13
  ret
@@ -30,10 +30,35 @@ _clear_screen:
 
 protected_mode_setup:
  call _clear_screen
- ; fast A20 right before
- ;inb al, [0x92]
- ;or al, 0x02
- ;outb [0x92], al
+
+ ; detect ram banks
+ mov ax, 0x07e0
+ mov es, ax
+ xor ebx, ebx
+ mov edx, 0x534d4150
+ mov di, 0x0004
+l1:
+ mov eax, 0xe820
+ mov ecx, 0x18
+ int 0x15
+ inc [es:0000]
+ jc short failed
+ mov edx, 0x534d4150
+ cmp eax, edx
+ jne short failed
+ test ebx, ebx
+ je short failed
+ ;loop
+ add di, 0x18
+ jmp short l1
+failed:
+
+ ; fast A20 right before p-mode
+ in al, 0x92
+ or al, 0x02
+ out 0x92, al
+
+ ; gdt
  cli
  lgdt [gdtr]
  mov eax, cr0
@@ -60,6 +85,7 @@ _entry:
 DRIVE_NUMBER:
  db 0
 
+; fill + signature
  times 510 - ($-$$) db 0
  dw 0xaa55
 ; END OF SECTOR 1

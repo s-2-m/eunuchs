@@ -1,6 +1,8 @@
-#ifndef _STDINT_H
-#include <stdint.h>
+#ifndef _DEFAULT_H
+#include <sys/default.h>
 #endif
+
+#define _SER_H 1
 
 #define SERIAL_BASE 0x3f8
 
